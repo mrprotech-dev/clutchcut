@@ -2,78 +2,238 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClutchCut: turn your long videos into shorts</title>
-<meta name="description" content="ClutchCut turns your long videos and live-stream recordings into vertical shorts with captions, and posts the ones you approve to TikTok, YouTube and Instagram.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClutchCut</title>
+<meta name="description" content="ClutchCut finds the moments your chat lost it in your long streams, cuts them into vertical shorts with captions, and posts the ones you swipe right on.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="index.html">ClutchCut<span>.</span></a>
-  <nav aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
+
+<header class="nav"><div class="wrap"><div class="nav-inner glass">
+  <a class="brand" href="index.html"><img src="icon-180.png" alt="">ClutchCut</a>
+  <nav class="nav-links" aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#tiktok">TikTok posting</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Service</a>
   </nav>
-</div></header>
+  <a class="btn btn-primary" href="#access">Get early access</a>
+</div></div></header>
 
-<main class="wrap">
+<main>
   <section class="hero">
-    <h1>Turn your long videos into shorts, and post the ones you like.</h1>
-    <p class="lede">ClutchCut is a desktop app for creators. It reads your long videos and stream recordings, finds the
-      moments worth sharing, turns them into vertical clips with captions, and posts the clips you approve to TikTok,
-      YouTube Shorts and Instagram Reels.</p>
-    <a class="cta" href="#get">Get ClutchCut</a>
-  </section>
+    <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <a class="pill glass" href="#features"><b>NEW</b> Twitch viewer clips now guide every pick</a>
+      <h1>Find the clutch. <span class="dim">Post the clip.</span></h1>
+      <p class="lede">ClutchCut watches your long streams for the moments your chat lost it, cuts them into vertical
+        shorts with captions and facecam layouts, and posts the ones you swipe right on.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#access">Get early access</a>
+        <a class="btn btn-glass" href="#how">See how it works</a>
+      </div>
 
-  <section aria-labelledby="features">
-    <h2 id="features">What ClutchCut does</h2>
-    <div class="grid">
-      <div class="card"><h3>Finds the best moments</h3><p>Reads the transcript, the audience reactions and the sound of your video to pick complete moments: the setup, the payoff and the reaction.</p></div>
-      <div class="card"><h3>Makes vertical clips</h3><p>Crops to 9:16 with your facecam and gameplay laid out automatically, and adds word-by-word captions in the style you choose.</p></div>
-      <div class="card"><h3>You review everything</h3><p>Every clip waits for you. Watch, trim, change the layout or caption style, then approve or reject it, on your PC or your phone.</p></div>
-      <div class="card"><h3>Posts what you approve</h3><p>Approved clips go to the accounts you connect. Nothing is posted without your approval and your posting choices.</p></div>
+      <div class="stage" aria-label="Example of ClutchCut reviewing a stream">
+        <div class="window glass">
+          <div class="window-bar"><i></i><i></i><i></i><span class="title">GTA 6 stream · 11:46:20</span><span class="tag">112 moments found</span></div>
+          <div class="window-body">
+            <div class="timeline">
+              <div class="tl-head"><span>reaction over time</span><span>chat · sound · viewer clips</span></div>
+              <div class="wave" id="wave">
+                <canvas id="wavecv" aria-hidden="true"></canvas>
+                <div class="marker" style="left:22%"><b>LAUGHING</b></div>
+                <div class="marker" style="left:46%"><b>BOOM</b></div>
+                <div class="marker hot" style="left:66%"><b>CLIPPED x3 · 82k views</b></div>
+                <div class="marker" style="left:88%"><b>CHAT x12</b></div>
+              </div>
+              <div class="tl-axis"><span>0:00</span><span>3:00:00</span><span>6:00:00</span><span>9:00:00</span><span>11:46:20</span></div>
+            </div>
+            <div class="clips">
+              <div><div class="thumb is-picked"><img src="img/c1.jpg" alt="Clip: maxing out a Bugatti at the mod shop"><span class="len">0:41</span><span class="score">score <span>9.4</span></span></div><div class="thumb-t">Maxing out a Bugatti's speed</div></div>
+              <div><div class="thumb"><img src="img/c2.jpg" alt="Clip: flying low in a jet to dodge six stars"><span class="len">0:58</span><span class="score">score <span>9.1</span></span></div><div class="thumb-t">Flying low dodges 6 stars</div></div>
+              <div><div class="thumb"><img src="img/c3.jpg" alt="Clip: carbon fiber on a Bugatti"><span class="len">0:37</span><span class="score">score <span>8.8</span></span></div><div class="thumb-t">Carbon fiber everywhere</div></div>
+              <div><div class="thumb"><img src="img/c4.jpg" alt="Clip: first alligator hunt"><span class="len">0:52</span><span class="score">score <span>8.6</span></span></div><div class="thumb-t">First alligator hunt</div></div>
+              <div><div class="thumb"><img src="img/c5.jpg" alt="Clip: wasted while escaping six stars on a bike"><span class="len">0:45</span><span class="score">score <span>8.3</span></span></div><div class="thumb-t">Wasted on a bike</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <span class="island"></span>
+            <img src="img/phone.jpg" alt="">
+            <div class="phone-cap">I'M <span>FLYING</span> A JUMBO JET</div>
+            <div class="stamp">UPLOAD</div>
+            <div class="phone-scrub"></div>
+            <div class="phone-ui"><span class="no">✕</span><span class="yes">✓</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section aria-labelledby="how">
-    <h2 id="how">How posting to TikTok works</h2>
-    <ol>
-      <li>You connect your own TikTok account in ClutchCut with TikTok Login. ClutchCut shows which account is connected.</li>
-      <li>When you approve a clip, ClutchCut opens a <b>Post to TikTok</b> screen showing your account name, the caption
-        (which you can edit), who can view the video (you choose it each time), whether others may comment, duet or
-        stitch (off unless you turn them on), and TikTok's content disclosure options.</li>
-      <li>Only when you press <b>Post</b> is the video uploaded from your computer to TikTok. ClutchCut shows the status;
-        it can take a few minutes for the video to appear on your profile.</li>
-      <li>If you prefer to finish posts in the TikTok app, choose <b>Drafts</b>: approved clips are sent to your TikTok
-        inbox and you post them from there.</li>
-    </ol>
-    <p class="muted">ClutchCut never adds watermarks, logos or promotional text to your videos, and it only posts to the
-      accounts you connect yourself.</p>
-  </section>
+  <div class="proof"><div class="wrap"><div class="proof-grid glass">
+    <div><b class="mono">11h 46m → <em>112</em></b><span>clips from a single stream</span></div>
+    <div><b class="mono"><em>5 s</em></b><span>to check 172 clips viewers made of a stream</span></div>
+    <div><b class="mono"><em>5</em></b><span>caption styles, word by word</span></div>
+    <div><b class="mono"><em>$0</em> / min</b><span>runs on your own graphics card</span></div>
+  </div></div></div>
 
-  <section aria-labelledby="req">
-    <h2 id="req">Requirements</h2>
-    <ul>
-      <li>Windows 10 or 11 PC with an NVIDIA graphics card (clips are made on your own computer).</li>
-      <li>Your own videos or stream recordings, or content you have the rights to use.</li>
-      <li>Optional: TikTok, YouTube and Instagram accounts to post to.</li>
-    </ul>
-  </section>
+  <section id="how"><div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">How it works</span>
+      <h2>From a long stream to posted shorts. <span class="dim">Three steps.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step glass"><span class="n">1</span><h3>Paste the stream</h3>
+        <p>A YouTube video or a Twitch VOD, even an 11-hour one. ClutchCut downloads it and transcribes it on your graphics card.</p>
+        <span class="chip">youtube.com · twitch.tv/videos</span></div>
+      <div class="step glass"><span class="n">2</span><h3>Swipe through the clips</h3>
+        <p>Every clip waits for you. Hold to watch at 2×, scrub, trim, then swipe right to post or left to bin it. Works from your phone too.</p>
+        <span class="chip">→ post &nbsp; ← bin</span></div>
+      <div class="step glass"><span class="n">3</span><h3>Out to every platform</h3>
+        <p>Approved clips go to YouTube Shorts, Instagram Reels and TikTok with your title, caption and hashtags.</p>
+        <span class="chip">Shorts · Reels · TikTok</span></div>
+    </div>
+  </div></section>
 
-  <section aria-labelledby="get">
-    <h2 id="get">Get ClutchCut</h2>
-    <p>ClutchCut is made by Mr Protech and is in early access. To try it, get in touch on GitHub at
-      <a href="https://github.com/mrprotech-dev" rel="noopener">github.com/mrprotech-dev</a>
-      and we'll help you set it up.</p>
-  </section>
+  <section id="features" style="padding-top:0"><div class="wrap">
+    <div class="sec-head center">
+      <span class="kicker">Features</span>
+      <h2>Built for streams. <span class="dim">Not podcasts.</span></h2>
+      <p>Most clippers cut talking heads. ClutchCut is made for gameplay, facecams and long, chaotic streams.</p>
+    </div>
+    <div class="bento">
+      <div class="card glass tint span-4"><h3>Finds moments, not minutes</h3>
+        <p>It reads the transcript like an editor and listens for the reaction: chat spikes, laughter, screams, explosions,
+          and the parts your viewers already clipped. Every pick has a setup, a payoff and the reaction, and never ends mid-sentence.</p>
+        <div class="tags"><span class="tag hot">CLIPPED x3</span><span class="tag">CHAT x12</span><span class="tag">LAUGHING</span><span class="tag">BOOM</span><span class="tag">LOUD</span></div></div>
+      <div class="card glass span-2"><h3>Layouts that follow your cam</h3>
+        <p>Facecam on top, gameplay below. When the cam disappears for a cutscene or grows for a reaction, the layout switches with it.</p></div>
+      <div class="card glass span-2"><h3>Captions that pop</h3>
+        <p>Word-by-word captions in five styles.</p>
+        <div class="caps"><span class="c1">How <em>did</em> I</span><span class="c2">HOW <em>DID</em> I</span><span class="c3">How <em>did</em> I</span></div></div>
+      <div class="card glass span-2"><h3>Edit without an editor</h3>
+        <p>Trim by clicking lines in the transcript, change the layout or caption style, and re-render in about a minute.</p></div>
+      <div class="card glass span-2"><h3>Learns your taste</h3>
+        <p>Every approve, reject and trim teaches the picker. Once clips are posted, it learns from their views too.</p></div>
+      <div class="card glass span-3"><h3>Runs on your PC</h3>
+        <p>Clips are made on your own graphics card. Your streams aren't uploaded anywhere to be processed, and there are no credits or per-minute prices.</p></div>
+      <div class="card glass tint span-3"><h3>Review from your phone</h3>
+        <p>Scan a QR code and swipe through new clips on the couch, over your home Wi-Fi, while your PC keeps rendering.</p>
+        <div class="mini-clips"><img src="img/c1.jpg" alt=""><img src="img/c2.jpg" alt=""><img src="img/c4.jpg" alt=""><img src="img/c5.jpg" alt=""><img src="img/c3.jpg" alt=""></div></div>
+    </div>
+  </div></section>
+
+  <section id="tiktok" style="padding-top:0"><div class="wrap tt">
+    <div>
+      <span class="kicker">TikTok posting</span>
+      <h2>Posting to TikTok. <span class="dim">Your way.</span></h2>
+      <ol>
+        <li>You connect <b>your own</b> TikTok account with TikTok Login. ClutchCut always shows which account is connected.</li>
+        <li>When you approve a clip, ClutchCut opens a <b>Post to TikTok</b> screen: your account name, the caption (which you can edit),
+          who can view the video (you choose it each time), whether others may comment, duet or stitch (off unless you turn them on),
+          and TikTok's content disclosure options.</li>
+        <li>Only when you press <b>Post</b> is the video uploaded from your computer to TikTok. ClutchCut shows the status; it can take a few
+          minutes for the video to appear on your profile.</li>
+        <li>Prefer to finish posts in the TikTok app? Choose <b>Drafts</b> and approved clips arrive in your TikTok inbox.</li>
+      </ol>
+      <p style="color:var(--muted);margin-top:18px">ClutchCut never adds watermarks, logos or promotional text to your videos, and it only posts to the accounts you connect yourself.</p>
+    </div>
+    <div class="post-mock glass" aria-label="Example of the Post to TikTok screen">
+      <div class="head"><img src="img/phone.jpg" alt=""><div><b>Post to TikTok</b><br><span class="k">as @yourname</span></div></div>
+      <div class="row"><span class="k">Who can view this video</span><span class="sel">Select who can view ▾</span></div>
+      <div class="row"><span class="k">Allow comment</span><span class="toggle"></span></div>
+      <div class="row"><span class="k">Allow duet · stitch</span><span><span class="toggle"></span> <span class="toggle"></span></span></div>
+      <div class="row"><span class="k">Disclose video content</span><span class="toggle"></span></div>
+      <div class="fine">By posting, you agree to TikTok's Music Usage Confirmation.</div>
+      <div style="display:flex;justify-content:flex-end;gap:8px"><span class="btn btn-glass">Cancel</span><span class="btn btn-primary">Post</span></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head center"><span class="kicker">Questions</span><h2>Good to know</h2></div>
+    <div class="faq">
+      <details class="glass"><summary>What do I need to run it?</summary>
+        <p>A Windows 10 or 11 PC with an NVIDIA graphics card. Clips are made on your computer, so a faster card means faster clips.</p></details>
+      <details class="glass"><summary>Which videos can I use?</summary>
+        <p>Your own videos and streams, or content you have the rights to use. You're responsible for what you post.</p></details>
+      <details class="glass"><summary>Are my streams uploaded somewhere?</summary>
+        <p>No. Downloading, transcribing and cutting all happen on your PC. Only the clips you approve are uploaded, straight to the platforms you choose.</p></details>
+      <details class="glass"><summary>Does it need an AI subscription?</summary>
+        <p>No. ClutchCut has a built-in picker that runs on your PC. If you have one, you can also connect an AI model for even better story picks.</p></details>
+      <details class="glass"><summary>Does anything get posted without me?</summary>
+        <p>Never. Every clip waits for your approval, and TikTok posts also need your choices on the Post to TikTok screen.</p></details>
+    </div>
+  </div></section>
+
+  <section id="access" class="cta-band" style="padding-top:0"><div class="wrap"><div class="box glass">
+    <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h2>Your next clip is already in your last stream.</h2>
+    <p>ClutchCut is made by Mr Protech and is in early access. Get in touch on GitHub and we'll help you set it up.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="https://github.com/mrprotech-dev" rel="noopener">Get in touch on GitHub</a></div>
+    <div class="contact">github.com/mrprotech-dev</div>
+  </div></div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; 2026 Mr Protech</span>
+  <a class="brand" href="index.html" style="font-size:15px"><img src="favicon.png" alt="" style="width:20px;height:20px;border-radius:5px">ClutchCut</a>
+  <span>© 2026 Mr Protech</span>
+  <span class="sp"></span>
   <a href="privacy.html">Privacy Policy</a>
   <a href="terms.html">Terms of Service</a>
+  <a href="https://github.com/mrprotech-dev" rel="noopener">GitHub</a>
 </div></footer>
+
+
+<script>
+// Reaction waveform in the hero: a fixed, seeded shape with peaks under the markers, coloured by the theme.
+(function () {
+  const cv = document.getElementById("wavecv"), box = document.getElementById("wave");
+  if (!cv || !cv.getContext) return;
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const N = 120, vals = [];
+  const peaks = [[0.22, 0.6], [0.46, 0.55], [0.66, 1.0], [0.88, 0.8]];
+  for (let i = 0; i < N; i++) {
+    const x = i / (N - 1);
+    let v = 0.1 + 0.16 * rnd() + 0.05 * Math.sin(x * 23) + 0.04 * Math.sin(x * 61 + 1);
+    for (const [px, h] of peaks) v += h * Math.exp(-Math.pow((x - px) / 0.02, 2));
+    vals.push(Math.min(1, v));
+  }
+  function draw() {
+    const css = getComputedStyle(document.documentElement);
+    const a1 = css.getPropertyValue("--accent").trim(), a2 = css.getPropertyValue("--accent-2").trim();
+    const w = box.clientWidth, h = box.clientHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const bw = w / N, top = 34;
+    vals.forEach((v, i) => {
+      const bh = Math.max(3, v * (h - top)), x = i * bw;
+      if (v > 0.5) { const gr = g.createLinearGradient(0, h - bh, 0, h); gr.addColorStop(0, a2); gr.addColorStop(1, a1); g.fillStyle = gr; }
+      else g.fillStyle = "rgba(255,255,255,.13)";
+      g.beginPath();
+      if (g.roundRect) g.roundRect(x + bw * 0.2, h - bh, bw * 0.6, bh, 2); else g.rect(x + bw * 0.2, h - bh, bw * 0.6, bh);
+      g.fill();
+    });
+  }
+  draw();
+  window.addEventListener("resize", draw);
+  // preview-only colour switcher
+  const sw = document.getElementById("swatches");
+  if (sw) {
+    const mark = () => sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((document.documentElement.dataset.c || "") === b.dataset.c)));
+    sw.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.c) document.documentElement.dataset.c = b.dataset.c; else delete document.documentElement.dataset.c; mark(); draw(); });
+    mark();
+  }
+})();
+</script>
 </body>
 </html>
